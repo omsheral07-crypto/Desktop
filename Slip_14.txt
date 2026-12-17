@@ -1,0 +1,67 @@
+Q1
+
+import java.util.*;
+interface Command {
+    void execute(); 
+}
+class LightOnCommand implements Command {
+    public void execute() {
+        System.out.println("Light ON"); }
+}
+class LightOffCommand implements Command {
+    public void execute() {
+        System.out.println("Light OFF"); }
+}
+class GarageDoorUpCommand implements Command {
+    public void execute() {
+        System.out.println("Garage Door UP"); }
+}
+class StereoOnWithCDCommand implements Command {
+    public void execute() {
+        System.out.println("Stereo ON with CD"); }
+}
+public class slip14a {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("1.Light ON  2.Light OFF");
+        System.out.println("3.Garage UP  4.Stereo ON");
+        System.out.print("Enter choice: ");
+        int ch = sc.nextInt();
+        Command c = null;
+        switch(ch) {
+            case 1: c = new LightOnCommand(); break;
+            case 2: c = new LightOffCommand(); break;
+            case 3: c = new GarageDoorUpCommand(); break;
+            case 4: c = new StereoOnWithCDCommand(); break;
+            default: System.out.println("Invalid Choice");
+        }
+        if(c != null)
+            c.execute();
+      sc.close();
+    }
+}
+
+-----------------
+
+Q2
+
+const int VIBRATION_PIN = 7;
+const int LED_PIN = 13;
+void setup() {
+Serial.begin(9600);
+pinMode(VIBRATION_PIN, INPUT);
+pinMode(LED_PIN, OUTPUT);
+Serial.println("--- PROTEUS VIBRATION MONITOR ACTIVE ---");
+}
+void loop() {
+int sensorState = digitalRead(VIBRATION_PIN);
+if (sensorState == HIGH) {
+digitalWrite(LED_PIN, HIGH);
+Serial.println("[ALERT] Vibration Detected!");
+} else {
+digitalWrite(LED_PIN, LOW);
+Serial.println("Status: Clear");
+}
+delay(200);
+}
+

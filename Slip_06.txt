@@ -1,0 +1,58 @@
+Q1
+
+import java.util.Scanner;
+interface Command { void execute(); }
+class Light {
+    void on() { System.out.println("Light ON"); }
+    void off() { System.out.println("Light OFF"); }
+}
+class LightOn implements Command {
+    Light l;
+    LightOn(Light l) { this.l = l; }
+    public void execute() { l.on(); }
+}
+class LightOff implements Command {
+    Light l;
+    LightOff(Light l) { this.l = l; }
+    public void execute() { l.off(); }
+}
+public class slip6a {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Light l = new Light();
+        System.out.println("1. Light ON");
+        System.out.println("2. Light OFF");
+        System.out.print("Enter your choice: ");
+        int ch = sc.nextInt();
+        Command c;
+        if (ch == 1) c = new LightOn(l);
+        else if (ch == 2) c = new LightOff(l);
+        else { System.out.println("Invalid Choice");
+                return;
+        }
+        c.execute();
+        sc.close();
+    }
+}
+
+-------------------------
+
+Q2
+
+void setup() {
+Serial.begin(9600);
+pinMode(8, OUTPUT);
+}
+void loop() {
+int raw = analogRead(A0);
+float temp = raw * (5.0 / 1024.0) * 100.0;
+Serial.print("Temp: ");
+Serial.println(temp);
+if (temp >= 30.0) {
+digitalWrite(8, HIGH);
+Serial.println("ALERT! TOO HOT!");
+} else {
+digitalWrite(8, LOW);
+}
+delay(1000);
+}

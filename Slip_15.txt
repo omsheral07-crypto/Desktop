@@ -1,0 +1,54 @@
+Q1
+
+class TV {
+    void on() {
+        System.out.println("TV ON"); }
+}
+class DVD {
+    void on() {
+        System.out.println("DVD ON"); }
+}
+class SoundSystem {
+    void on() {
+        System.out.println("Sound System ON"); }
+}
+class HomeTheater {
+    TV t = new TV();
+    DVD d = new DVD();
+    SoundSystem s = new SoundSystem();
+    void watchMovie() {
+        t.on();
+        d.on();
+        s.on();
+        System.out.println("Movie Started");
+    }
+}
+public class slip15a {
+    public static void main(String[] args) {
+        HomeTheater h = new HomeTheater();
+        h.watchMovie();
+    }
+}
+
+------------------------
+Q2
+
+const int TOUCH_PIN = 2;
+const int LED_PIN = 13;
+void setup() {
+Serial.begin(9600);
+pinMode(TOUCH_PIN, INPUT);
+pinMode(LED_PIN, OUTPUT);
+}
+void loop() {
+int sensorState = digitalRead(TOUCH_PIN);
+if (sensorState == HIGH) {
+digitalWrite(LED_PIN, HIGH);
+Serial.println("Finger detected!");
+}
+else {
+digitalWrite(LED_PIN, LOW);
+Serial.println("No finger.");
+}
+delay(200);
+}

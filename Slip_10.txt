@@ -1,0 +1,82 @@
+Q1
+
+interface Fly { 
+    void fly(); }
+interface Quack {
+    void quack(); }
+class FlyWithWings implements Fly {
+    public void fly() {
+        System.out.println("Duck is flying"); }
+}
+class FlyNoWay implements Fly {
+    public void fly() {
+        System.out.println("Duck cannot fly"); }
+}
+class NormalQuack implements Quack {
+    public void quack() {
+        System.out.println("Duck says Quack"); }
+}
+class Duck {
+    Fly f;
+    Quack q;
+    Duck(Fly f, Quack q) {
+        this.f = f;
+        this.q = q; 
+    }
+    void display() {
+        f.fly();
+        q.quack();
+    }
+}
+public class slip10a {
+    public static void main(String[] args) {
+        Duck d = new Duck(new FlyWithWings(), new NormalQuack());
+        d.display();
+        Duck d2 = new Duck(new FlyNoWay(), new NormalQuack());
+        d2.display();
+    }
+}
+
+----------------
+
+Q2
+
+print("(A) Print a name 'n' times, where name and n are read from standard input, using for and while loops")
+print("Using For loop")
+name = input("Enter your name: ")
+n = int(input("Enter number of times: "))
+for i in range(n):
+    print(name)
+print()
+print("Using While Loop")
+name = input("Enter your name: ")
+n = int(input("Enter number of times: "))
+i = 0
+while i < n:
+    print(name)
+    i = i + 1
+print()
+
+print("(B) Handle Divide by Zero Exception")
+a = int(input("Enter first number: "))
+b = int(input("Enter second number: "))
+try:
+    print("Division =", a / b)
+except ZeroDivisionError:
+    print("Error: Cannot divide by zero")
+print()
+
+print("(C) Print current time 10 times with an interval of 10 seconds")
+import time
+from datetime import datetime
+for i in range(10):
+    print("Current Time:", datetime.now().strftime("%H:%M:%S"))
+    time.sleep(10)
+print()
+
+print("(D) Read a file line by line and print the word count of each line")
+f = open("sample.txt", "r")
+for line in f:
+    words = line.split()
+    print("Word count =", len(words))
+f.close()

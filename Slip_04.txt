@@ -1,0 +1,63 @@
+
+Q1
+
+
+Save as index.html:
+<!DOCTYPE html>
+<html ng-app="detailApp">
+<head>
+  <meta charset="UTF-8"><title>Details using ng-repeat</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-controller="detailCtrl">
+  <h2>Student Details</h2>
+  <table border="1" cellpadding="8">
+    <tr><th>ID</th><th>Name</th><th>Course</th></tr>
+    <tr ng-repeat="item in details">
+      <td>{{item.id}}</td><td>{{item.name}}</td><td>{{item.course}}</td>
+    </tr>
+  </table>
+<script>
+angular.module('detailApp', []).controller('detailCtrl', function($scope) {
+  $scope.details = [
+    {id:1, name:'Amit', course:'M.Sc. Computer Science'},
+    {id:2, name:'Neha', course:'M.Sc. Computer Science'}
+  ];
+});
+</script>
+</body></html>
+
+
+
+------------------------------
+
+Q2
+
+
+Save as server.js:
+// server.js
+const express = require('express');
+const app = express();
+
+// Middleware to read JSON and form data
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+app.post('/register', (req, res) => {
+  const { name, email } = req.body;
+
+  if (!name || !email) {
+    return res.status(400).json({ success: false, message: 'Name and email are required' });
+  }
+
+  res.status(200).json({
+    success: true,
+    message: 'Input is valid',
+    data: { name, email }
+  });
+});
+
+app.listen(3000, () => console.log('Server: http://localhost:3000'));
+
+
+

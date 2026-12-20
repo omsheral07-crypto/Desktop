@@ -1,0 +1,52 @@
+
+Q1
+
+Save as index.html:
+<!DOCTYPE html>
+<html ng-app="empApp">
+<head>
+  <meta charset="UTF-8"><title>Employee Details</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-controller="empCtrl">
+  <h2>Employee Details</h2>
+  <table border="1" cellpadding="8">
+    <tr><th>Name</th><th>Employee ID</th><th>PIN Code</th><th>Address</th></tr>
+    <tr ng-repeat="emp in employees">
+      <td>{{emp.name}}</td><td>{{emp.id}}</td><td>{{emp.pin}}</td><td>{{emp.address}}</td>
+    </tr>
+  </table>
+<script>
+angular.module('empApp', []).controller('empCtrl', function($scope) {
+  $scope.employees = [
+    {name:'Amit', id:101, pin:'422001', address:'Nashik'},
+    {name:'Neha', id:102, pin:'411001', address:'Pune'}
+  ];
+});
+</script>
+</body></html>
+
+
+-----------------------------------------------------
+
+Q2
+
+
+Save as server.js:
+// server.js
+const express = require('express');
+const app = express();
+app.use(express.json());
+let users = [];
+let nextId = 1;
+
+app.post('/users', (req, res) => {
+  const item = { id: nextId++, ...req.body };
+  users.push(item);
+  res.status(201).json({ message: 'Created successfully', data: item });
+});
+
+app.listen(3000, () => console.log('Express server: http://localhost:3000'));
+
+
+

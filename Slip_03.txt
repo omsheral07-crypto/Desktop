@@ -1,0 +1,48 @@
+
+Q1
+
+Save as index.html:
+<!DOCTYPE html>
+<html ng-app="gameApp">
+<head>
+  <meta charset="UTF-8"><title>Games List</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-controller="gameCtrl" ng-init="message='Click the button to show games'">
+  <h2>Games</h2>
+  <p ng-bind="message"></p>
+  <button ng-click="showGames = !showGames">Show / Hide Games</button>
+  <ul ng-show="showGames"><li ng-repeat="game in games">{{game}}</li></ul>
+<script>
+angular.module('gameApp', []).controller('gameCtrl', function($scope) {
+  $scope.games = ['Cricket', 'Football', 'Badminton', 'Chess'];
+  $scope.showGames = false;
+});
+</script>
+</body></html>
+
+
+
+
+----------------------------------
+
+Q2
+
+
+Save as find.js:
+// find.js
+const companies = [
+  { id: 1, name: 'ABC Technologies', workforce: 25 },
+  { id: 2, name: 'Bright Solutions', workforce: 45 },
+  { id: 3, name: 'Code Works', workforce: 60 }
+];
+
+const company = companies.find(item => item.id === 2 && item.workforce > 30);
+
+if (company) {
+  console.log('Company found:', company);
+} else {
+  console.log('No matching company found');
+}
+
+

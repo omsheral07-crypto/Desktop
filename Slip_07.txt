@@ -1,0 +1,47 @@
+
+Q1
+
+
+Save as readFiles.js:
+// (create file1.txt, file2.txt and file3.txt beside this script)
+const fs = require('fs').promises;
+
+async function readFiles() {
+  try {
+    const files = ['file1.txt', 'file2.txt', 'file3.txt'];
+    const contents = await Promise.all(files.map(file => fs.readFile(file, 'utf8')));
+    contents.forEach((text, i) => console.log(files[i] + ': ' + text));
+  } catch (err) {
+    console.log(err.message);
+  }
+}
+readFiles();
+
+
+----------------------------------
+
+Q2
+
+Save as server.js:
+// server.js
+const express = require('express');
+const app = express();
+app.use(express.json());
+let users = [];
+let nextId = 1;
+
+app.post('/users', (req, res) => {
+  const item = { id: nextId++, ...req.body };
+  users.push(item);
+  res.status(201).json({ message: 'Created successfully', data: item });
+});
+
+app.get('/users', (req, res) => {
+  res.json(users);
+});
+
+app.listen(3000, () => console.log('Express server: http://localhost:3000'));
+
+
+
+

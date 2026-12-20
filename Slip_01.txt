@@ -1,0 +1,50 @@
+
+Q1
+
+Save as index.html:
+<!DOCTYPE html>
+<html ng-app="calcApp">
+<head>
+  <meta charset="UTF-8"><title>Addition using AngularJS</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-controller="calcCtrl" ng-init="a=10; b=20">
+  <h2>Addition of Two Numbers</h2>
+  <p>First number: <input type="number" ng-model="a"></p>
+  <p>Second number: <input type="number" ng-model="b"></p>
+  <button ng-click="add()" ng-disabled="a === '' || b === ''">Add</button>
+  <p>Result: <span ng-bind="result"></span></p>
+  <p ng-show="showMessage">Addition completed.</p>
+<script>
+angular.module('calcApp', []).controller('calcCtrl', function($scope) {
+  $scope.result = 0;
+  $scope.showMessage = false;
+  $scope.add = function() {
+    $scope.result = Number($scope.a) + Number($scope.b);
+    $scope.showMessage = true;
+  };
+});
+</script>
+</body></html>
+
+-----------------------------------
+Q2
+
+
+// readFiles.js
+const fs = require('fs').promises;
+
+async function readAllFiles() {
+  try {
+    const names = ['file1.txt', 'file2.txt', 'file3.txt'];
+    const results = await Promise.all(names.map(name => fs.readFile(name, 'utf8')));
+    results.forEach((content, index) => console.log(names[index] + ': ' + content));
+  } catch (error) {
+    console.log('Error reading files:', error.message);
+  }
+}
+readAllFiles();
+
+
+
+

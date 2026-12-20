@@ -1,0 +1,53 @@
+
+Q1
+
+
+Save as server.js:
+// server.js
+const express = require('express');
+const app = express();
+app.use(express.json());
+let movies = [];
+let nextId = 1;
+
+app.post('/movies', (req, res) => {
+  const item = { id: nextId++, ...req.body };
+  movies.push(item);
+  res.status(201).json({ message: 'Created successfully', data: item });
+});
+
+app.listen(3000, () => console.log('Express server: http://localhost:3000'));
+
+
+----------------------------------------
+
+Q2
+
+
+Create Angular standalone project and replace src/app/app.component.ts with:
+// src/app/app.component.ts
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [CommonModule],
+  template: `
+    <h2>Students who play basketball</h2>
+    <ul><li *ngFor="let name of selectedNames">{{ name }}</li></ul>
+  `
+})
+export class AppComponent {
+  students = [
+  { name: 'Amit', game: 'Basketball' },
+  { name: 'Neha', game: 'Cricket' },
+  { name: 'Ravi', game: 'Basketball' }
+];
+  selectedNames = this.students.filter(s => s.game === 'Basketball').map(s => s.name);
+}
+
+
+
+
+

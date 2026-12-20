@@ -1,0 +1,57 @@
+
+Q1
+
+
+Save as server.js:
+// server.js
+const express = require('express');
+const app = express();
+
+// Middleware to read JSON and form data
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+app.post('/register', (req, res) => {
+  const { name, email } = req.body;
+
+  if (!name || !email) {
+    return res.status(400).json({ success: false, message: 'Name and email are required' });
+  }
+
+  res.status(200).json({
+    success: true,
+    message: 'Input is valid',
+    data: { name, email }
+  });
+});
+
+app.listen(3000, () => console.log('Server: http://localhost:3000'));
+
+
+-------------------------
+
+Q2
+
+
+Use src/app/app.component.ts:
+// src/app/app.component.ts
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [FormsModule],
+  template: `
+    <h2>Student Details</h2>
+    <label>Enter name: <input [(ngModel)]="studentName"></label>
+    <p>You entered: {{ studentName }}</p>
+  `
+})
+export class AppComponent {
+  studentName = '';
+}
+
+
+
+
